@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>وثيقة الأصول الرقمية السيادية المعتمدة | محمد بدر الدين</title>
+  
+  <!-- Google Fonts: Cairo, IBM Plex Sans Arabic, and Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Global Reset & Box Sizing */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-obsidian: #0a0d14;
+      --bg-charcoal: #121622;
+      --bg-card: #141926;
+      --bg-surface: #1a2030;
+      --text-cream: #f5efeb;
+      --text-sand: #e8dfd8;
+      --text-muted: #a29e96;
+      --text-dim: #76726b;
+      --accent-champagne: #d8cca3;
+      --accent-gold: #e5c158;
+      --border-champagne: rgba(216, 204, 163, 0.25);
+      --border-subtle: rgba(216, 204, 163, 0.12);
+      --font-cairo: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', sans-serif;
+      --font-code: 'Fira Code', monospace;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-sand);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-bottom: 40px;
+    }
+
+    /* Floating Action Bar (Hidden during Print) */
+    .action-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(18, 22, 34, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-champagne);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .action-bar-left, .action-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .action-meta {
+      font-size: 13px;
+      color: var(--text-cream);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-family: var(--font-cairo);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d8cca3 0%, #e5c158 100%);
+      color: #0a0d14;
+      border-color: #e5c158;
+      box-shadow: 0 2px 12px rgba(229, 193, 88, 0.25);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-charcoal);
+      color: var(--text-cream);
+      border-color: var(--border-champagne);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-surface);
+      border-color: var(--accent-champagne);
+    }
+
+    /* Main Container (A4 Proportioned on Screen) */
+    .document-page {
+      max-width: 1040px;
+      margin: 28px auto;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-champagne);
+      border-radius: 12px;
+      padding: 36px 42px;
+      position: relative;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Decorative Document Framing */
+    .corner-ornament {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--accent-champagne);
+      pointer-events: none;
+    }
+    .corner-tl { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; }
+    .corner-tr { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; }
+    .corner-bl { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; }
+    .corner-br { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; }
+
+    /* Executive Header */
+    .executive-header {
+      border-bottom: 1.5px solid var(--border-champagne);
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .doc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: rgba(216, 204, 163, 0.08);
+      border: 1px solid var(--border-champagne);
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-champagne);
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .doc-title {
+      font-family: var(--font-cairo);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--text-cream);
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+    }
+
+    .doc-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .owner-tag {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-champagne);
+      border-radius: 10px;
+      padding: 10px 16px;
+      text-align: left;
+      min-width: 230px;
+    }
+
+    .owner-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .owner-name {
+      font-family: var(--font-cairo);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-champagne);
+      margin: 2px 0;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .owner-link {
+      font-family: var(--font-code);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-decoration: none;
+      direction: ltr;
+      display: block;
+      text-align: left;
+    }
+
+    /* Meta Info Bar */
+    .meta-ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-top: 18px;
+    }
+
+    .meta-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-key {
+      font-size: 10px;
+      color: var(--text-dim);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .meta-val {
+      font-family: var(--font-code);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-cream);
+    }
+
+    .meta-val.gold {
+      color: var(--accent-champagne);
+    }
+
+    /* Categories & Grids */
+    .portfolio-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .category-section {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .category-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-indicator {
+      width: 4px;
+      height: 16px;
+      background: var(--accent-champagne);
+      border-radius: 2px;
+    }
+
+    .category-title {
+      font-family: var(--font-cairo);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-cream);
+    }
+
+    .category-count {
+      font-family: var(--font-code);
+      font-size: 11px;
+      color: var(--accent-champagne);
+      background: rgba(216, 204, 163, 0.08);
+      border: 1px solid var(--border-champagne);
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    .domains-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    /* Domain Card */
+    .domain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    .domain-card:hover {
+      border-color: var(--border-champagne);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .domain-name {
+      font-family: var(--font-code);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-cream);
+      letter-spacing: -0.2px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .tld-pill {
+      font-family: var(--font-code);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(216, 204, 163, 0.1);
+      color: var(--accent-champagne);
+      border: 1px solid var(--border-champagne);
+    }
+
+    .tld-pill.app {
+      background: rgba(229, 193, 88, 0.12);
+      color: #e5c158;
+      border-color: rgba(229, 193, 88, 0.35);
+    }
+
+    .tld-pill.dev {
+      background: rgba(30, 182, 166, 0.12);
+      color: #2dd4bf;
+      border-color: rgba(45, 212, 191, 0.35);
+    }
+
+    .tld-pill.uk {
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .domain-usecase {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .card-footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: var(--text-dim);
+      padding-top: 4px;
+      border-top: 1px dashed rgba(216, 204, 163, 0.08);
+    }
+
+    .tag-chip {
+      font-size: 9px;
+      color: var(--accent-champagne);
+      opacity: 0.85;
+    }
+
+    /* Verification & Legal Footer */
+    .document-footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--border-champagne);
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 24px;
+      align-items: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .legal-clause {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .legal-clause strong {
+      color: var(--text-cream);
+    }
+
+    .signature-area {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .sign-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-champagne);
+      border-bottom: 1px solid var(--accent-champagne);
+      padding-bottom: 2px;
+      display: inline-block;
+    }
+
+    /* Visual Verification QR Box */
+    .qr-box {
+      background: var(--bg-charcoal);
+      border: 1px solid var(--border-champagne);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-svg {
+      width: 86px;
+      height: 86px;
+      background: #ffffff;
+      padding: 5px;
+      border-radius: 4px;
+    }
+
+    .qr-label {
+      font-size: 8.5px;
+      font-family: var(--font-code);
+      color: var(--accent-champagne);
+      margin-top: 6px;
+      direction: ltr;
+    }
+
+    /* PRINT SPECIFIC STYLES - A4 STRICT */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm 12mm 12mm;
+      }
+
+      body {
+        background-color: #0a0d14 !important;
+        color: #f5efeb !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        padding: 0 !important;
+      }
+
+      /* Hide floating and interactive UI */
+      .action-bar,
+      .no-print {
+        display: none !important;
+      }
+
+      .document-page {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 8mm 6mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #0a0d14 !important;
+      }
+
+      .corner-ornament {
+        display: none !important;
+      }
+
+      .domain-card {
+        background: #121622 !important;
+        border: 1px solid rgba(216, 204, 163, 0.25) !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .meta-ribbon,
+      .owner-tag,
+      .qr-box {
+        background: #121622 !important;
+        border: 1px solid rgba(216, 204, 163, 0.25) !important;
+      }
+
+      .category-section {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .document-footer {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      a {
+        color: inherit !important;
+        text-decoration: none !important;
+      }
+    }
+
+    /* Responsive adjustment for small screens */
+    @media screen and (max-width: 768px) {
+      .document-page {
+        padding: 20px 16px;
+        margin: 10px;
+      }
+      .header-top-row {
+        flex-direction: column;
+      }
+      .owner-tag {
+        width: 100%;
+      }
+      .meta-ribbon {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .domains-row {
+        grid-template-columns: 1fr;
+      }
+      .document-footer {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Action Bar for Web / Investor Preview -->
+  <div class="action-bar no-print">
+    <div class="action-bar-left">
+      <div class="action-meta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d8cca3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <span>وثيقة الأصول الرقمية المعتمدة لعام 2025</span>
+      </div>
+    </div>
+
+    <div class="action-bar-right">
+      <a href="https://mohammedbdr.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span>موقع المالك (mohammedbdr.com)</span>
+      </a>
+
+      <button onclick="window.print()" class="btn btn-primary" title="حفظ كملف PDF عالي الدقة A4">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        <span>تحميل وحفظ كملف PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Document Page (Optimized for A4 Page Ratio) -->
+  <div class="document-page">
+    <div class="corner-ornament corner-tl"></div>
+    <div class="corner-ornament corner-tr"></div>
+    <div class="corner-ornament corner-bl"></div>
+    <div class="corner-ornament corner-br"></div>
+
+    <!-- Executive Header -->
+    <header class="executive-header">
+      <div class="header-top-row">
+        <div>
+          <div class="doc-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>OFFICIAL SOVEREIGN ASSET REGISTRY</span>
+          </div>
+          <h1 class="doc-title">وثيقة الأصول الرقمية السيادية المعتمدة</h1>
+          <p class="doc-subtitle">سجل حزمة النطاقات الاستراتيجية (25 نطاقاً) لمشاريع وبنية التحول التقني</p>
+        </div>
+
+        <div class="owner-tag">
+          <div class="owner-label">المالك القانوني الحصري</div>
+          <div class="owner-name">محمد بدر الدين</div>
+          <a href="https://mohammedbdr.com" target="_blank" class="owner-link">mohammedbdr.com</a>
+        </div>
+      </div>
+
+      <!-- Key Stats / Meta Ribbon -->
+      <div class="meta-ribbon">
+        <div class="meta-cell">
+          <span class="meta-key">معرّف الوثيقة / Doc ID</span>
+          <span class="meta-val">SDDA-2025-25X</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-key">إجمالي النطاقات</span>
+          <span class="meta-val gold">25 DOMAINS</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-key">القطاعات الاستراتيجية</span>
+          <span class="meta-val">4 SECTORS</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-key">حالة الاعتماد والحماية</span>
+          <span class="meta-val gold">100% VERIFIED</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Portfolio Content (4 Strategic Sectors) -->
+    <div class="portfolio-grid">
+
+      <!-- Category 1: AI & Autonomous Agents -->
+      <section class="category-section">
+        <div class="category-header">
+          <div class="category-title-group">
+            <span class="category-indicator"></span>
+            <h2 class="category-title">الذكاء الاصطناعي والأنظمة الذاتية (Sovereign AI & Agents)</h2>
+          </div>
+          <span class="category-count">6 نطاقات</span>
+        </div>
+
+        <div class="domains-row">
+          <!-- 01 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudaneseai.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">المنظومة الوطنية المرجعية لنماذج وتطبيقات الذكاء الاصطناعي السيادي.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Core Flagship</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 02 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudaneseagent.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">منصة أنظمة الوكلاء الذاتية المستقلة (Agentic AI) لأتمتة أعمال المؤسسات.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Autonomous Systems</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 03 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">zoolagent.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">المساعد الشخصي الذكي المدرب على اللهجة والثقافة السودانية اليومية.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Cultural LLM</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 04 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">monjeezagent.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">محرك تنفيذ وأتمتة سلاسل المعاملات والمهام المكتملة تلقائياً للشركات.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Task Automation</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 05 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudanbot.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">روبوتات المحادثة المعيارية والخدمات التلقائية للبنوك والقطاع المالي.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Conversational AI</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 06 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">botflint.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">بيئة خوارزمية عالية الرشاقة لبناء روبوتات التداول ومعالجة البيانات الحية.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">High-Speed Bots</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 2: Platforms & Interactive Apps -->
+      <section class="category-section">
+        <div class="category-header">
+          <div class="category-title-group">
+            <span class="category-indicator"></span>
+            <h2 class="category-title">المنصات والتطبيقات الرقمية (Digital Platforms & Apps)</h2>
+          </div>
+          <span class="category-count">8 نطاقات</span>
+        </div>
+
+        <div class="domains-row">
+          <!-- 07 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">abshir.app</span>
+              <span class="tld-pill app">.app</span>
+            </div>
+            <p class="domain-usecase">بوابة الخدمات الحكومية والمعاملات الميسرة الشاملة (Super App).</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">National Portal</span>
+              <span>Google Secure TLD</span>
+            </div>
+          </div>
+
+          <!-- 08 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">monjeez.app</span>
+              <span class="tld-pill app">.app</span>
+            </div>
+            <p class="domain-usecase">منصة الخدمات اللوجستية الفورية، التوصيل وإدارة المشاوير والمهام اليومية.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Logistics & Delivery</span>
+              <span>Google Secure TLD</span>
+            </div>
+          </div>
+
+          <!-- 09 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">rakuba.app</span>
+              <span class="tld-pill app">.app</span>
+            </div>
+            <p class="domain-usecase">الصالون الاجتماعي والرقمي الذي يجمع السودانيين داخل الوطن وفي المهجر.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Community Hub</span>
+              <span>Google Secure TLD</span>
+            </div>
+          </div>
+
+          <!-- 10 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">zoolapps.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">متجر وحاضنة منظومة البرمجيات والتطبيقات المخصصة للسوق السوداني.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">App Ecosystem</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 11 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudanapps.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">الدليل الشامل والمرجعي لأحدث حلول وتطبيقات الهاتف الذكي الوطنية.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Market Directory</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 12 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudadigital.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">وكالة واستشارات التحول الرقمي وحوكمة أتمتة المؤسسات الكبرى.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Digital Governance</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 13 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">zolingoo.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">منصة تكنولوجيا التعليم التفاعلية لتعليم اللغات والتواصل الثقافي المعاصر.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">EdTech & Gamification</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 14 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">esma3ni.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">شبكة البودكاست والمحتوى المسموع والإنتاج الصوتي والكتب الإلكترونية.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Digital Audio Media</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 3: Cloud, Infrastructure & Web3 -->
+      <section class="category-section">
+        <div class="category-header">
+          <div class="category-title-group">
+            <span class="category-indicator"></span>
+            <h2 class="category-title">البنية التحتية، الاستضافة والويب 3 (Cloud & Infrastructure)</h2>
+          </div>
+          <span class="category-count">6 نطاقات</span>
+        </div>
+
+        <div class="domains-row">
+          <!-- 15 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudanhost.dev</span>
+              <span class="tld-pill dev">.dev</span>
+            </div>
+            <p class="domain-usecase">الاستضافة السحابية التخصصية الموجهة لمجتمع المطورين ومهندسي البرمجيات.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">DevOps Cloud</span>
+              <span>Developer Secure TLD</span>
+            </div>
+          </div>
+
+          <!-- 16 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudanhost.uk</span>
+              <span class="tld-pill uk">.uk</span>
+            </div>
+            <p class="domain-usecase">حلول استضافة دولية عالية الموثوقية ببيئة خوادم المملكة المتحدة المتقدمة.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">UK High-Availability</span>
+              <span>Nominet UK Protected</span>
+            </div>
+          </div>
+
+          <!-- 17 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudanserver.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">الخوادم المخصصة ومراكز البيانات السحابية للسيادة الرقمية والأمن السيبراني.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Data Centers</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 18 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudanlab.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">مختبر أبحاث التكنولوجيا وتطوير النماذج الأولية للأنظمة والأجهزة الذكية.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Venture Studio R&D</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 19 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudanweb3.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">بنية تقنيات الجيل الثالث للويب، العقود الذكية، والأصول المشفرة والمالية اللامركزية.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Web3 & Blockchain</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 20 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">dialectkit.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">مكتبات برمجية وحزم معالجة اللغات الطبيعية (NLP) للهجات العربية والمحلية.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">NLP Toolkits</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category 4: Commerce, Business & Heritage -->
+      <section class="category-section">
+        <div class="category-header">
+          <div class="category-title-group">
+            <span class="category-indicator"></span>
+            <h2 class="category-title">التجارة، الأعمال والمشاريع الثقافية (Commerce & Heritage)</h2>
+          </div>
+          <span class="category-count">5 نطاقات</span>
+        </div>
+
+        <div class="domains-row">
+          <!-- 21 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">dukkansd.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">منظومة التجارة الإلكترونية الشاملة ومتاجر التجزئة متعددة البائعين بالسودان.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">National Marketplace</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 22 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudanwork.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">منصة التوظيف والعمل الحر لربط الكفاءات والخبرات الوطنية بالأسواق العالمية.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Remote Work Network</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 23 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">sudanminde.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">بيت الخبرة وصناعة الفكر التكنولوجي والاستشارات الاستراتيجية للاستثمار والتنمية.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Strategic Think Tank</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 24 -->
+          <div class="domain-card">
+            <div class="card-top">
+              <span class="domain-name">elhootlegacy.com</span>
+              <span class="tld-pill">.com</span>
+            </div>
+            <p class="domain-usecase">الأرشيف الرقمي الموثق لحفظ وتخليد الإرث الثقافي والفني لمحمود عبد العزيز.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip">Cultural Heritage</span>
+              <span>ICANN Protected</span>
+            </div>
+          </div>
+
+          <!-- 25 -->
+          <div class="domain-card" style="border-color: var(--border-champagne);">
+            <div class="card-top">
+              <span class="domain-name" style="color: var(--accent-champagne);">mohammedbdr.com</span>
+              <span class="tld-pill" style="background: rgba(216,204,163,0.2);">.com</span>
+            </div>
+            <p class="domain-usecase">الهوية الرقمية الريادية والمالك الرسمي المعتمد لمحفظة الأصول والمشاريع التقنية.</p>
+            <div class="card-footer-meta">
+              <span class="tag-chip" style="color: var(--text-cream);">Owner Entity Root</span>
+              <span>Verified Anchor</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Verification Stamp, Legal Terms & Signature -->
+    <footer class="document-footer">
+      <div>
+        <p class="legal-clause">
+          <strong>إقرار وتوثيق الملكية الفكرية:</strong> تشهد هذه الوثيقة الرسمية بأن النطاقات الرقمية الـ 25 المدرجة أعلاه مسجلة ومملوكة حصرياً لرائد الأعمال <strong>محمد بدر الدين (Mohammed Badr Eldin)</strong>، وهي محمية بموجب اللوائح والأنظمة الدولية المعيارية لتسجيل أسماء النطاقات (ICANN). لا يجوز التصرف في هذه الأصول كلياً أو جزئياً إلا بموجب عقود تنازل موثقة من المالك المباشر.
+        </p>
+        <div class="signature-area">
+          <div>
+            <span style="font-size: 10px; color: var(--text-dim); display: block;">الجهة المصدرة والموقعة:</span>
+            <span class="sign-badge">محمد بدر الدين — المالك المعتمد</span>
+          </div>
+          <div>
+            <span style="font-size: 10px; color: var(--text-dim); display: block;">رابط التحقق الرقمي:</span>
+            <span style="font-family: var(--font-code); font-size: 11px; color: var(--text-sand);">https://mohammedbdr.com/domains</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verification QR Representation -->
+      <div class="qr-box">
+        <svg class="qr-svg" viewBox="0 0 100 100" fill="#0a0d14">
+          <rect x="0" y="0" width="30" height="30" rx="3" fill="#0a0d14"/>
+          <rect x="4" y="4" width="22" height="22" rx="1.5" fill="#ffffff"/>
+          <rect x="9" y="9" width="12" height="12" fill="#0a0d14"/>
+
+          <rect x="70" y="0" width="30" height="30" rx="3" fill="#0a0d14"/>
+          <rect x="74" y="4" width="22" height="22" rx="1.5" fill="#ffffff"/>
+          <rect x="79" y="9" width="12" height="12" fill="#0a0d14"/>
+
+          <rect x="0" y="70" width="30" height="30" rx="3" fill="#0a0d14"/>
+          <rect x="4" y="74" width="22" height="22" rx="1.5" fill="#ffffff"/>
+          <rect x="9" y="79" width="12" height="12" fill="#0a0d14"/>
+
+          <rect x="38" y="12" width="24" height="6" fill="#0a0d14"/>
+          <rect x="42" y="24" width="8" height="18" fill="#0a0d14"/>
+          <rect x="56" y="24" width="8" height="8" fill="#0a0d14"/>
+          <rect x="38" y="48" width="16" height="8" fill="#0a0d14"/>
+          <rect x="62" y="44" width="12" height="14" fill="#0a0d14"/>
+          <rect x="80" y="40" width="12" height="20" fill="#0a0d14"/>
+          <rect x="38" y="68" width="14" height="22" fill="#0a0d14"/>
+          <rect x="60" y="68" width="28" height="8" fill="#0a0d14"/>
+          <rect x="68" y="82" width="20" height="8" fill="#0a0d14"/>
+        </svg>
+        <span class="qr-label">VERIFIED ASSET</span>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
